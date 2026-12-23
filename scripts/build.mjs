@@ -26,10 +26,9 @@ await put(cssFile.slice(1), css);
 const personId = `${SITE}/#person`;
 const person = (l) => ({
   '@type': 'Person', '@id': personId, name: 'Abiye Enzo', alternateName: [FULL_NAME, 'abiyeenzo', 'abiye_enzo'], url: `${SITE}/`,
-  description: T[l].desc, jobTitle: T[l].role, email: `mailto:${EMAIL}`, image: `${SITE}/assets/og-${l}.jpg`,
+  description: T[l].desc, jobTitle: [...T[l].job, T[l].role], email: `mailto:${EMAIL}`, image: `${SITE}/assets/og-${l}.jpg`,
   knowsLanguage: ['fr', 'en'], sameAs: PROFILES.map((p) => p[1]),
-  workLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressLocality: 'Douala', addressCountry: 'CM' } },
-  worksFor: [{ '@type': 'Organization', name: 'TechBros.Space', url: 'https://techbros.space/' }, { '@type': 'Organization', name: 'Æ Corporation', alternateName: 'AE Corporation', logo: `${SITE}/assets/images/logo.png`, founder: { '@id': personId } }],
+  worksFor: [{ '@type': 'Organization', name: 'TechBros.Space', url: 'https://techbros.space/', founder: { '@id': personId }, address: { '@type': 'PostalAddress', addressLocality: 'Douala', addressCountry: 'CM' } }, { '@type': 'Organization', name: 'Æ Corporation', alternateName: 'AE Corporation', logo: `${SITE}/assets/images/logo.png`, founder: { '@id': personId } }],
   knowsAbout: ['Operating systems', 'Programming languages', 'Computer security', 'Penetration testing', 'Web development', 'C', 'Python', 'Go', 'JavaScript', 'TypeScript', 'PHP'],
   hasCredential: CERTS.map((c) => ({ '@type': 'EducationalOccupationalCredential', name: c.name, credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: c.org }, ...(c.url && { url: c.url }), ...(c.date && { dateCreated: c.date }) })),
 });
@@ -179,7 +178,7 @@ await put('llms.txt', `# Abiye Enzo
 
 > ${e.desc}
 
-Full name: ${FULL_NAME}. Handles: abiyeenzo, abiye_enzo. Based in Douala, Cameroon. Works in French and English. Contact: ${EMAIL}.
+Full name: ${FULL_NAME}. Handles: abiyeenzo, abiye_enzo. CEO and founder of TechBros.Space (Douala, Cameroon). Works in French and English. Contact: ${EMAIL}.
 
 ## Projects
 
