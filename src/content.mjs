@@ -190,11 +190,11 @@ export const MORE = [
 export const CLIENTS = [
   { name: 'Save the World', by: 'TechBros.Space', fr: "Relie des orphelinats vérifiés du Cameroun aux donateurs. Les dons partent directement par Mobile Money, sans commission.", en: 'Connects verified orphanages in Cameroon with donors. Donations go straight through Mobile Money, with no commission.' },
   { name: 'TechBros Event', by: 'TechBros.Space', fr: "Billetterie en ligne : réservation sans compte, paiement Mobile Money et billet à QR code contrôlé à l'entrée.", en: 'Online ticketing: booking without an account, Mobile Money payment and a QR code ticket scanned at the door.' },
+  { name: 'La Saladerie De Claudia', by: 'TechBros.Space', fr: 'Site et menu en ligne d’un restaurant de salades à Douala.', en: 'Website and online menu for a salad restaurant in Douala.' },
+  { name: 'Kaelix', by: 'TechBros.Space', fr: "Site d'une entreprise de développement logiciel, avec espace d'administration.", en: 'Website for a software development company, with an admin area.' },
   { name: 'Kallos by Aphrodite', by: 'Æ Corporation', fr: 'Boutique de soins de la peau à Douala, avec paiement Orange Money et MTN MoMo.', en: 'Skincare shop in Douala, with Orange Money and MTN MoMo payment.' },
-  { name: 'La Saladerie De Claudia', by: 'Æ Corporation', fr: 'Site et menu en ligne d’un restaurant de salades à Douala.', en: 'Website and online menu for a salad restaurant in Douala.' },
   { name: 'NJANGUI+', by: 'Æ Corporation', fr: 'Plateforme de financement participatif avec paiement Mobile Money.', en: 'Crowdfunding platform with Mobile Money payment.' },
   { name: 'MapleRoute', by: 'Æ Corporation', fr: "Accompagnement à l'immigration au Canada : calcul du score, suivi des étapes, espaces client et agent. En cours.", en: 'Canadian immigration support: score calculator, step tracking, client and agent areas. In progress.' },
-  { name: 'Kaelix', by: 'Æ Corporation', fr: "Site d'une entreprise de développement logiciel, avec espace d'administration.", en: 'Website for a software development company, with an admin area.' },
 ];
 
 export const CERTS = [
