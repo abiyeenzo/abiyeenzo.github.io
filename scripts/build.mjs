@@ -5,6 +5,14 @@ import { dirname } from 'node:path';
 import { OUTLINE, HOLE } from '../src/js/glyph.js';
 import { CERTS, CLIENTS, EMAIL, FULL_NAME, LAYERS, MORE, PROFILES, SECURITY, SITE, T } from '../src/content.mjs';
 
+const SEO = {
+  'take-the-flag': { fr: 'capture de drapeau sur Roblox', en: 'capture the flag on Roblox' },
+  'totp-companion': { fr: 'codes 2FA sur Windows', en: '2FA codes on Windows' },
+  'sentinel-net': { fr: 'scanner réseau défensif en Go', en: 'defensive network scanner in Go' },
+  'easy-language': { fr: 'langage de programmation en français', en: 'a programming language in French' },
+  lilos: { fr: "système d'exploitation écrit de zéro", en: 'an operating system written from scratch' },
+};
+
 const OUT = 'dist', UPDATED = '2026-12-23';
 const esc = (s) => String(s).replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const put = async (path, body) => { await mkdir(dirname(`${OUT}/${path}`), { recursive: true }); await writeFile(`${OUT}/${path}`, body); };
@@ -109,7 +117,7 @@ for (const l of ['fr', 'en']) {
 <div class="acts"><a class="btn" href="${p.url}">${esc(p[l].action)}</a><a href="${t.projects + p.slug}/" aria-label="${esc(t.details + ' : ' + p[l].name)}">${t.details}</a></div></div></section>`;
 
   await put(t.home.slice(1) + 'index.html', shell({
-    l, path: t.home, alt: T[o].home, title: t.title, desc: t.desc, home: true,
+    l, path: t.home, alt: T[o].home, title: t.title, desc: t.metaDesc, home: true,
     graph: [
       { '@type': 'ProfilePage', '@id': SITE + t.home + '#page', url: SITE + t.home, name: t.title, inLanguage: l, dateModified: UPDATED, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': personId } },
       person(l), website(l), ...LAYERS.map((p) => project(p, l)),
@@ -132,7 +140,7 @@ ${LAYERS.map(step).join('\n')}
   }));
 
   await put(t.projects.slice(1) + 'index.html', shell({
-    l, path: t.projects, alt: T[o].projects, title: `${t.nav.work}, Abiye Enzo`, desc: t.lead,
+    l, path: t.projects, alt: T[o].projects, title: t.workTitle, desc: t.workDesc,
     graph: [{ '@type': 'CollectionPage', url: SITE + t.projects, inLanguage: l, name: t.nav.work, about: { '@id': personId }, hasPart: LAYERS.map((p) => ({ '@id': SITE + t.projects + p.slug + '/#project' })) }, person(l)],
     body: `<div class="page"><h1>${t.nav.work}</h1><p class="line">${esc(t.lead)}</p><ul class="rows list">${[...LAYERS.map((p) => ({ name: p[l].name, url: t.projects + p.slug + '/', lang: p.lang, [l]: p[l].line })), ...MORE].map((x) => row(x, l)).join('')}</ul></div>`,
   }));
@@ -142,7 +150,7 @@ ${LAYERS.map(step).join('\n')}
     const date = p.date && new Date(p.date).toLocaleDateString(l === 'fr' ? 'fr-FR' : 'en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
     const facts = [[t.facts.lang, p.lang], [t.facts.os, p.os], [t.facts.version, p.version], [t.facts.date, p.version && date], [t.facts.license, p.license]].filter((f) => f[1]);
     await put(path.slice(1) + 'index.html', shell({
-      l, path, alt: `${T[o].projects}${p.slug}/`, title: `${c.name} : ${c.line.replace(/\.$/, '')}`.replace(' : ', l === 'fr' ? ' : ' : ': '), desc: `${c.line} ${c.text}`.slice(0, 155).replace(/\s\S*$/, '…'),
+      l, path, alt: `${T[o].projects}${p.slug}/`, title: `${c.name}${l === 'fr' ? ' : ' : ': '}${SEO[p.slug][l]}`, desc: `${c.line} ${c.text}`.slice(0, 155).replace(/\s\S*$/, '…'),
       top: ` style="color:${PLATE[i][1]}"`,
       graph: [{ ...project(p, l), mainEntityOfPage: SITE + path }, person(l), { '@type': 'BreadcrumbList', itemListElement: [[t.nav.work, t.projects], [c.name, path]].map(([name, u], k) => ({ '@type': 'ListItem', position: k + 1, name, item: SITE + u })) }],
       body: `<article><div class="page plate" style="--plate:${PLATE[i][0]};--plate-ink:${PLATE[i][1]}"><p class="crumb"><a href="${t.projects}">${t.back}</a></p><h1>${esc(c.name)}</h1><p class="line">${esc(c.line)}</p><p>${esc(c.text)}</p>

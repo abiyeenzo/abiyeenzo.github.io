@@ -12,7 +12,8 @@ for (const f of html) {
   const s = read(f), title = one(s, /<title>(.*?)<\/title>/), desc = one(s, /name="description" content="(.*?)"/);
   if ((s.match(/<h1/g) ?? []).length !== 1) fail(f, 'il faut un seul h1');
   if (!title || !desc) fail(f, 'titre ou description absent');
-  if (desc?.length > 230) fail(f, `description de ${desc.length} caractères`);
+  if (title?.length > 65) fail(f, `titre de ${title.length} caractères`);
+  if (desc?.length > 160) fail(f, `description de ${desc.length} caractères`);
   if (titles.has(title)) fail(f, `titre identique à ${titles.get(title)}`);
   titles.set(title, f);
   if (f !== '404.html') {
