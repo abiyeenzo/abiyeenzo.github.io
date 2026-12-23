@@ -16,6 +16,7 @@ for (const f of html) {
   if (desc?.length > 160) fail(f, `description de ${desc.length} caractères`);
   if (titles.has(title)) fail(f, `titre identique à ${titles.get(title)}`);
   titles.set(title, f);
+  if (s.includes('"ProfilePage"') && !/"ProfilePage".*?"dateModified":"[\d-]+T[\d:]+[+-]\d\d:\d\d"/s.test(s)) fail(f, 'dateModified du profil sans heure ni fuseau');
   if (f !== '404.html') {
     const url = `${site}/${f.replace(/index\.html$/, '')}`;
     if (one(s, /rel="canonical" href="(.*?)"/) !== url) fail(f, 'canonical incorrect');

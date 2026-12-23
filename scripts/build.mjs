@@ -13,7 +13,7 @@ const SEO = {
   lilos: { fr: "système d'exploitation écrit de zéro", en: 'an operating system written from scratch' },
 };
 
-const OUT = 'dist', UPDATED = '2026-12-23';
+const OUT = 'dist', UPDATED_AT = '2026-12-23T21:38:34+01:00', UPDATED = UPDATED_AT.slice(0, 10);
 const esc = (s) => String(s).replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const put = async (path, body) => { await mkdir(dirname(`${OUT}/${path}`), { recursive: true }); await writeFile(`${OUT}/${path}`, body); };
 const d = [OUTLINE, HOLE].map((o) => 'M' + o.map(([x, y]) => `${x} ${+(7 - y).toFixed(3)}`).join('L') + 'Z').join('');
@@ -119,7 +119,7 @@ for (const l of ['fr', 'en']) {
   await put(t.home.slice(1) + 'index.html', shell({
     l, path: t.home, alt: T[o].home, title: t.title, desc: t.metaDesc, home: true,
     graph: [
-      { '@type': 'ProfilePage', '@id': SITE + t.home + '#page', url: SITE + t.home, name: t.title, inLanguage: l, dateModified: UPDATED, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': personId } },
+      { '@type': 'ProfilePage', '@id': SITE + t.home + '#page', url: SITE + t.home, name: t.title, inLanguage: l, dateModified: UPDATED_AT, isPartOf: { '@id': `${SITE}/#website` }, mainEntity: { '@id': personId } },
       person(l), website(l), ...LAYERS.map((p) => project(p, l)),
       { '@type': 'FAQPage', inLanguage: l, mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) },
     ],
