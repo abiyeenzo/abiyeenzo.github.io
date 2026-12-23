@@ -1,0 +1,296 @@
+export const SITE = 'https://abiyeenzo.github.io';
+export const EMAIL = 'abiyeenzo@gmail.com';
+export const FULL_NAME = 'Enzo Emmanuel Abiye Gebresilassie';
+
+export const PROFILES = [
+  ['GitHub', 'https://github.com/abiyeenzo'],
+  ['LinkedIn', 'https://www.linkedin.com/in/abiye-enzo'],
+  ['Hack The Box', 'https://app.hackthebox.com/profile/abiyeenzo'],
+  ['YouTube', 'https://www.youtube.com/@abiye_enzo'],
+  ['Instagram', 'https://www.instagram.com/abiye_enzo'],
+  ['X', 'https://twitter.com/abiye_enzo'],
+  ['Wattpad', 'https://www.wattpad.com/user/abiye_enzo'],
+];
+
+const gh = (r) => `https://github.com/abiyeenzo/${r}`;
+
+// Une couche de la pile = une plaque de la scène 3D = une page de projet.
+export const LAYERS = [
+  {
+    slug: 'take-the-flag', type: 'VideoGame', lang: 'Lua', repo: gh('take-the-flag'), date: '2026-10-10',
+    url: 'https://www.roblox.com/games/9837048251/Take-The-Flag-If-You-Can',
+    fr: {
+      layer: "L'interface", name: 'Take The Flag If You Can',
+      line: 'Un jeu de capture de drapeau sur Roblox, en équipes, avec des parties de cinq minutes.',
+      text: "Trois classes, cinq armes, une boutique et une progression par niveaux. Des bots complètent chaque partie et laissent leur place quand de vrais joueurs arrivent. L'interface s'adapte au téléphone, avec des boutons d'au moins 44 pixels.",
+      action: 'Jouer sur Roblox',
+      points: [
+        ['Parties courtes', "Cinq minutes, première équipe à trois captures. En cas d'égalité, la capture suivante l'emporte."],
+        ['Classes', "Striker, Scout et Guardian ont chacun leurs statistiques et leur capacité : surcharge, accélération ou bouclier."],
+        ['Bots', "Ils jouent les objectifs, visent avec une imprécision volontaire et ne gagnent ni pièces ni points."],
+        ['Accessibilité', "Réduction des flashs, grande interface et lettres à côté des couleurs d'équipe."],
+      ],
+    },
+    en: {
+      layer: 'The interface', name: 'Take The Flag If You Can',
+      line: 'A team capture the flag game on Roblox, played in five minute matches.',
+      text: 'Three classes, five weapons, a shop and level progression. Bots fill every match and leave when real players arrive. The interface adapts to phones, with buttons at least 44 pixels high.',
+      action: 'Play on Roblox',
+      points: [
+        ['Short matches', 'Five minutes, first team to three captures. On a tie, the next capture wins.'],
+        ['Classes', 'Striker, Scout and Guardian each have their own stats and ability: overcharge, dash or shield.'],
+        ['Bots', 'They play the objectives, aim with deliberate imprecision and earn neither coins nor points.'],
+        ['Accessibility', 'Reduced flashes, large interface and letters next to team colours.'],
+      ],
+    },
+  },
+  {
+    slug: 'totp-companion', type: 'SoftwareApplication', lang: 'C#', os: 'Windows', category: 'SecurityApplication',
+    url: 'https://apps.microsoft.com/detail/9NFXJDT6GWN0',
+    fr: {
+      layer: "L'application", name: 'TOTP Companion',
+      line: 'Une application Windows qui génère vos codes de double authentification.',
+      text: "Elle produit les mêmes codes à 6 chiffres que Google Authenticator et Microsoft Authenticator, à partir de la norme TOTP (RFC 6238). Elle est publiée sur le Microsoft Store.",
+      action: 'Voir sur le Microsoft Store',
+      points: [
+        ['Norme ouverte', "Le code se calcule à partir d'une clé secrète et de l'heure. Deux applications qui connaissent la même clé affichent le même code."],
+        ['Ajout par QR code', "L'application lit le QR code standard affiché par un site quand on active la double authentification."],
+        ['Import groupé', "Elle lit aussi l'export « Transférer les comptes » de Google Authenticator, pour reprendre tous ses comptes d'un coup."],
+      ],
+    },
+    en: {
+      layer: 'The application', name: 'TOTP Companion',
+      line: 'A Windows app that generates your two-factor authentication codes.',
+      text: 'It produces the same 6 digit codes as Google Authenticator and Microsoft Authenticator, from the TOTP standard (RFC 6238). It is published on the Microsoft Store.',
+      action: 'View on the Microsoft Store',
+      points: [
+        ['Open standard', 'The code is computed from a secret key and the current time. Two apps that know the same key show the same code.'],
+        ['Add by QR code', 'The app reads the standard QR code a website shows when you turn on two-factor authentication.'],
+        ['Bulk import', 'It also reads the "Transfer accounts" export from Google Authenticator, so you can bring every account over at once.'],
+      ],
+    },
+  },
+  {
+    slug: 'sentinel-net', type: 'SoftwareApplication', lang: 'Go', os: 'Windows, macOS, Linux', category: 'SecurityApplication',
+    repo: gh('sentinel-net'), url: gh('sentinel-net') + '/releases/latest', version: '1.2.0', date: '2026-10-25', license: 'MIT',
+    fr: {
+      layer: 'Le réseau', name: 'Sentinel Net',
+      line: 'Un scanner réseau défensif en Go, sans aucune dépendance externe.',
+      text: "Il trouve les services exposés d'un réseau, rapproche leurs versions des vulnérabilités connues et indique la version corrigée. Tout scan actif exige de confirmer que l'on y est autorisé.",
+      action: 'Télécharger la version 1.2.0',
+      points: [
+        ['Scan TCP', 'IPv4, IPv6, sous-réseaux et plages, avec des profils prêts à l’emploi : web, bases de données, infrastructure, conteneurs, objets connectés.'],
+        ['Corrélation CVE', "Pour chaque service reconnu : versions touchées, version corrigée et lien vers l'avis officiel."],
+        ['Reconnaissance publique', 'DNS, contrôle SPF et DMARC, sous-domaines par les journaux de certificats, RDAP et ASN.'],
+        ['Suivi dans le temps', 'Une référence signée SHA-256 permet de repérer ce qui a changé entre deux scans.'],
+        ['Rapports', 'JSON, HTML autonome, SARIF 2.1.0, Markdown, CSV et texte au format Nmap.'],
+      ],
+    },
+    en: {
+      layer: 'The network', name: 'Sentinel Net',
+      line: 'A defensive network scanner in Go, with no external dependency.',
+      text: 'It finds the services a network exposes, matches their versions against known vulnerabilities and names the fixed version. Every active scan requires you to confirm that you are authorised.',
+      action: 'Download version 1.2.0',
+      points: [
+        ['TCP scanning', 'IPv4, IPv6, subnets and ranges, with ready-made profiles: web, databases, infrastructure, containers, connected devices.'],
+        ['CVE matching', 'For each recognised service: affected versions, fixed version and a link to the official advisory.'],
+        ['Public reconnaissance', 'DNS, SPF and DMARC checks, subdomains from certificate logs, RDAP and ASN.'],
+        ['Change tracking', 'A SHA-256 signed baseline shows what changed between two scans.'],
+        ['Reports', 'JSON, standalone HTML, SARIF 2.1.0, Markdown, CSV and Nmap style text.'],
+      ],
+    },
+  },
+  {
+    slug: 'easy-language', type: 'SoftwareSourceCode', lang: 'C', repo: gh('easy-language'),
+    url: gh('easy-language') + '/releases/latest', version: '1.0.9', date: '2026-09-24',
+    fr: {
+      layer: 'Le langage', name: 'Easy Language',
+      line: 'Un langage de programmation en français, avec son éditeur et son débogueur.',
+      text: "L'interpréteur est écrit en C pur, sans dépendance, avec de l'assembleur x86-64 pour les calculs entiers. Pas d'accolades ni de points-virgules : on écrit « si », « alors », « affiche ».",
+      action: 'Télécharger la version 1.0.9',
+      points: [
+        ['Interpréteur', 'C pur, aucune bibliothèque externe, arithmétique entière optimisée en assembleur x86-64.'],
+        ['Éditeur Windows', 'Écrit en Win32 : coloration syntaxique, onglets, recherche, lancement et débogage au clavier.'],
+        ['Débogueur', "Points d'arrêt, avance pas à pas et lecture des variables en ligne de commande."],
+        ['Tests', '192 vérifications automatiques, dont un aller-retour TCP réel.'],
+      ],
+      codeTitle: 'Un programme complet',
+    },
+    en: {
+      layer: 'The language', name: 'Easy Language',
+      line: 'A programming language in French, with its own editor and debugger.',
+      text: 'The interpreter is written in pure C with no dependency, and uses x86-64 assembly for integer maths. No braces or semicolons: you write "si" for if, "alors" for then, "affiche" for print.',
+      action: 'Download version 1.0.9',
+      points: [
+        ['Interpreter', 'Pure C, no external library, integer arithmetic optimised in x86-64 assembly.'],
+        ['Windows editor', 'Written in Win32: syntax colouring, tabs, search, run and debug from the keyboard.'],
+        ['Debugger', 'Breakpoints, step by step execution and variable inspection on the command line.'],
+        ['Tests', '192 automated checks, including a real TCP round trip.'],
+      ],
+      codeTitle: 'A complete program',
+    },
+    code: `fonction fibonacci(n):
+    si n <= 1 alors:
+        retourne n
+    retourne fibonacci(n - 1) + fibonacci(n - 2)
+
+pour i de 0 jusqua 10 alors:
+    affiche "fibonacci de" i "=" fibonacci(i)`,
+  },
+  {
+    slug: 'lilos', type: 'SoftwareSourceCode', lang: 'C', repo: gh('lilos'), url: SITE + '/lilos/',
+    version: '0.3.0', date: '2026-11-22', license: 'MIT',
+    fr: {
+      layer: 'Le noyau', name: 'LilOS',
+      line: "Un système d'exploitation écrit de zéro, qui démarre dans votre navigateur.",
+      text: "Secteur de démarrage, noyau en C, processus isolés, comptes utilisateurs, pile réseau et shell en français. Ses 512 premiers octets se terminent par 55 AA, la signature que tout PC cherche au démarrage. C'est le fond de la pile.",
+      action: 'Démarrer LilOS',
+      points: [
+        ['Démarrage', 'Secteur de démarrage BIOS en NASM, chargement du noyau et passage en mode protégé.'],
+        ['Mémoire', 'Pagination PAE, code en lecture seule, données non exécutables, SMEP et page de garde de pile.'],
+        ['Processus', "Chaque programme tourne en mode utilisateur dans son propre espace. S'il touche au noyau, il est arrêté et le système continue."],
+        ['Comptes', 'Utilisateurs et administrateur, mots de passe salés, droits sur les fichiers.'],
+        ['Réseau', 'Pilote RTL8139, ARP, IPv4, ping, UDP et DNS. TCP n’est pas encore pris en charge.'],
+        ['Tests', "51 attaques lancées depuis le mode utilisateur et des paquets hostiles envoyés à la machine, à chaque modification du code."],
+      ],
+      codeTitle: 'Le début et la fin du secteur de démarrage, version 0.3.0',
+    },
+    en: {
+      layer: 'The kernel', name: 'LilOS',
+      line: 'An operating system written from scratch that boots in your browser.',
+      text: 'Boot sector, C kernel, isolated processes, user accounts, network stack and a shell in French. Its first 512 bytes end with 55 AA, the signature every PC looks for at startup. This is the bottom of the stack.',
+      action: 'Boot LilOS',
+      points: [
+        ['Boot', 'BIOS boot sector in NASM, kernel loading and switch to protected mode.'],
+        ['Memory', 'PAE paging, read-only code, non-executable data, SMEP and a stack guard page.'],
+        ['Processes', 'Every program runs in user mode in its own address space. If it touches the kernel, it is stopped and the system carries on.'],
+        ['Accounts', 'Users and administrator, salted passwords, file permissions.'],
+        ['Network', 'RTL8139 driver, ARP, IPv4, ping, UDP and DNS. TCP is not supported yet.'],
+        ['Tests', '51 attacks launched from user mode and hostile packets sent to the machine, on every code change.'],
+      ],
+      codeTitle: 'Start and end of the boot sector, version 0.3.0',
+    },
+    code: `00000000  fa 31 c0 8e d8 8e c0 8e  d0 bc 00 7c fb 88 16 dd
+00000010  7c b8 03 00 cd 10 be e0  7c e8 89 00 b4 41 bb aa
+00000020  55 8a 16 dd 7c cd 13 0f  82 89 00 81 fb 55 aa 0f
+...
+000001f0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 55 aa`,
+  },
+];
+
+export const MORE = [
+  { name: 'DiscBox', lang: 'Python', url: gh('discbox'), fr: "Affiche sous Windows le contenu d'un disque, un lecteur HDMI ou l'écran d'un iPhone.", en: 'Shows a disc, an HDMI player or an iPhone screen on a Windows PC.' },
+  { name: 'Sans Trace', lang: 'JavaScript', url: gh('sans-trace'), fr: 'Retire les métadonnées des images et des documents sans les envoyer sur un serveur.', en: 'Strips metadata from images and documents without sending them to a server.' },
+  { name: 'ChatSecure AES256', lang: 'JavaScript, Python', url: gh('chat-secure-aes256'), fr: 'Chat chiffré de bout en bout en AES-256-GCM : le serveur ne voit que du texte chiffré.', en: 'End-to-end encrypted chat in AES-256-GCM: the server only sees ciphertext.' },
+  { name: 'QR Pointage', lang: 'Python', url: gh('qr_pointage_system'), fr: "Pointage d'entreprise par QR code, avec un export Excel par jour.", en: 'Staff attendance by QR code, with a daily Excel export.' },
+  { name: 'Mathor', lang: 'Python', url: gh('Mathor'), fr: 'Interpréteur de calcul qui résout des équations à une inconnue.', en: 'Maths interpreter that solves equations with one unknown.' },
+];
+
+// url absente = site actuellement hors ligne. La remettre quand `npm run links` le confirme.
+export const CLIENTS = [
+  { name: 'Save the World', by: 'TechBros.Space', fr: "Relie des orphelinats vérifiés du Cameroun aux donateurs. Les dons partent directement par Mobile Money, sans commission.", en: 'Connects verified orphanages in Cameroon with donors. Donations go straight through Mobile Money, with no commission.' },
+  { name: 'TechBros Event', by: 'TechBros.Space', fr: "Billetterie en ligne : réservation sans compte, paiement Mobile Money et billet à QR code contrôlé à l'entrée.", en: 'Online ticketing: booking without an account, Mobile Money payment and a QR code ticket scanned at the door.' },
+  { name: 'Kallos by Aphrodite', by: 'Æ Corporation', fr: 'Boutique de soins de la peau à Douala, avec paiement Orange Money et MTN MoMo.', en: 'Skincare shop in Douala, with Orange Money and MTN MoMo payment.' },
+  { name: 'La Saladerie De Claudia', by: 'Æ Corporation', fr: 'Site et menu en ligne d’un restaurant de salades à Douala.', en: 'Website and online menu for a salad restaurant in Douala.' },
+  { name: 'NJANGUI+', by: 'Æ Corporation', fr: 'Plateforme de financement participatif avec paiement Mobile Money.', en: 'Crowdfunding platform with Mobile Money payment.' },
+  { name: 'MapleRoute', by: 'Æ Corporation', fr: "Accompagnement à l'immigration au Canada : calcul du score, suivi des étapes, espaces client et agent. En cours.", en: 'Canadian immigration support: score calculator, step tracking, client and agent areas. In progress.' },
+  { name: 'Kaelix', by: 'Æ Corporation', fr: "Site d'une entreprise de développement logiciel, avec espace d'administration.", en: 'Website for a software development company, with an admin area.' },
+];
+
+export const CERTS = [
+  { name: 'Ethical Hacker', org: 'Cisco Networking Academy', date: '2026-11', url: 'https://www.credly.com/badges/579df2e7-b6f7-4f7e-905b-321fe96104ee/public_url' },
+  { name: 'GitHub Copilot, Proficient', org: 'Microsoft', date: '2026-11' },
+  { name: 'Python Developer', org: 'SoloLearn', url: 'https://api2.sololearn.com/v2/certificates/CC-Z2AFUYEZ/image/jpg' },
+  { name: 'Python Intermediate', org: 'SoloLearn', url: 'https://api2.sololearn.com/v2/certificates/CC-EERCSI0B/image/jpg' },
+  { name: 'Introduction to Python', org: 'SoloLearn', url: 'https://api2.sololearn.com/v2/certificates/CT-VJCGY5YF/image/jpg' },
+];
+
+export const SECURITY = [
+  { url: gh('Writeup') + '/blob/main/htb/MakeSense.md', name: 'MakeSense', fr: 'Hack The Box, difficulté moyenne. D’une clé AES oubliée dans un thème WordPress jusqu’à l’accès root.', en: 'Hack The Box, medium. From an AES key left in a WordPress theme to root access.' },
+  { url: gh('Writeup') + '/blob/main/vulnhub/Jangow-1.0.1.md', name: 'Jangow 1.0.1', fr: 'VulnHub, facile. Injection de commande, puis réutilisation d’un mot de passe.', en: 'VulnHub, easy. Command injection, then password reuse.' },
+  { url: gh('CVE-2026-31431'), name: 'CVE-2026-31431', fr: 'Reproduction en laboratoire d’une élévation de privilèges du noyau Linux, découverte par Theori.', en: 'Lab reproduction of a Linux kernel privilege escalation discovered by Theori.' },
+  { url: gh('CVE-2025-8671'), name: 'CVE-2025-8671', fr: 'Reproduction en laboratoire d’un déni de service HTTP/2 sur lighttpd.', en: 'Lab reproduction of an HTTP/2 denial of service on lighttpd.' },
+];
+
+export const T = {
+  fr: {
+    locale: 'fr_FR', home: '/', projects: '/projets/', legal: '/mentions-legales/', other: 'English',
+    role: 'Développeur logiciel et sécurité',
+    title: 'Abiye Enzo, développeur logiciel et sécurité à Douala',
+    desc: "Abiye Enzo a écrit un système d'exploitation, un langage de programmation et un scanner réseau. Cofondateur de TechBros.Space à Douala, il crée des sites, des applications et des audits de sécurité.",
+    skip: 'Aller au contenu', nav: { work: 'Projets', clients: 'Clients', security: 'Sécurité', contact: 'Contact' },
+    h1: "Abiye Enzo écrit des logiciels, du secteur de démarrage jusqu'à l'écran.",
+    lead: "Un système d'exploitation, un langage, un scanner réseau, une application Windows, un jeu : chaque plaque de ce bloc est une couche où j'ai publié quelque chose.",
+    ctaOs: 'Démarrer mon OS dans le navigateur', ctaMail: "M'écrire", layersNav: 'Couches',
+    details: 'Lire le détail', source: 'Code source',
+    more: 'Autres projets publics', clients: 'Des sites et des services pour de vraies activités',
+    clientsLead: "Je suis cofondateur et directeur technique de TechBros.Space, agence numérique à Douala, et fondateur d'Æ Corporation. Le code de ces projets est privé.",
+    security: 'La sécurité, côté attaque et côté défense',
+    securityLead: "Je m'entraîne sur Hack The Box et je publie mes méthodes pas à pas. Tout se fait en laboratoire ou avec une autorisation écrite.",
+    writeups: 'Comptes rendus et recherche', certs: 'Certificats', verify: 'Vérifier',
+    faqTitle: 'Questions fréquentes',
+    faq: [
+      ['Qui est Abiye Enzo ?', "Abiye Enzo (Enzo Emmanuel Abiye Gebresilassie, @abiyeenzo) est un développeur logiciel et sécurité. Il est cofondateur et directeur technique de TechBros.Space, une agence numérique de Douala, au Cameroun, et fondateur d'Æ Corporation."],
+      ["Qu'a-t-il créé ?", "LilOS, un système d'exploitation x86 ; Easy Language, un langage de programmation en français ; Sentinel Net, un scanner réseau en Go ; TOTP Companion, une application du Microsoft Store ; et Take The Flag If You Can, un jeu Roblox."],
+      ['Quels services propose-t-il ?', "Des sites et boutiques en ligne, des applications sur mesure avec paiement Mobile Money, et des audits de sécurité réalisés avec autorisation écrite."],
+      ['Avec quels langages travaille-t-il ?', 'Principalement Python, C, Go, JavaScript, TypeScript et PHP, et ponctuellement C#, Lua et assembleur x86.'],
+      ['Travaille-t-il à distance ?', "Oui, en français ou en anglais. Le premier contact se fait par e-mail à abiyeenzo@gmail.com."],
+    ],
+    contact: 'Un site, une application, un système à faire tester ?',
+    contactLead: "Décrivez votre projet en quelques lignes : ce que vous voulez obtenir, pour qui, et pour quand.",
+    subject: 'Projet', legalTitle: 'Mentions légales et confidentialité',
+    legalDesc: "Éditeur, hébergeur, données personnelles et propriété intellectuelle du site d'Abiye Enzo.",
+    back: 'Tous les projets', next: 'Couche suivante', what: 'Ce qu’il fait', facts: { lang: 'Langage', os: 'Systèmes', version: 'Version', date: 'Publiée le', license: 'Licence' },
+    nf: "Cette page n'existe pas.", nfText: "L'adresse a peut-être changé avec la nouvelle version du site.", nfCta: "Revenir à l'accueil", sourceSite: 'Code de ce site',
+    legalBody: [
+      ['Éditeur', `Ce site est édité par Abiye Enzo (Enzo Emmanuel Abiye Gebresilassie), à titre personnel. Contact : ${EMAIL}. Il en est aussi le directeur de la publication.`],
+      ['Hébergeur', 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis. Site : github.com.'],
+      ['Données personnelles', "Le site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne contient aucun formulaire. Les polices et les scripts sont servis depuis ce site, sans appel à un service tiers."],
+      ["Journaux de l'hébergeur", "GitHub enregistre l'adresse IP des visiteurs pour la sécurité de son service, selon sa propre déclaration de confidentialité."],
+      ['Si vous écrivez', "Votre adresse et votre message servent uniquement à vous répondre. Vous pouvez demander à les consulter, les corriger ou les supprimer à la même adresse."],
+      ['Propriété intellectuelle', "Le code de ce site est publié sous licence MIT. Les textes, le nom, le logo Æ Corporation et les images restent la propriété d'Abiye Enzo. Les marques citées appartiennent à leurs propriétaires."],
+      ['Sécurité', `Pour signaler une faille sur ce site, écrivez à ${EMAIL}. Les outils et preuves de concept présentés ne doivent servir que sur des systèmes que vous êtes autorisé à tester.`],
+    ],
+    updated: 'Dernière mise à jour : 23 décembre 2026.',
+  },
+  en: {
+    locale: 'en_US', home: '/en/', projects: '/en/projects/', legal: '/en/legal/', other: 'Français',
+    role: 'Software and security developer',
+    title: 'Abiye Enzo, software and security developer in Douala',
+    desc: 'Abiye Enzo wrote an operating system, a programming language and a network scanner. Co-founder of TechBros.Space in Douala, he builds websites, applications and runs security audits.',
+    skip: 'Skip to content', nav: { work: 'Projects', clients: 'Clients', security: 'Security', contact: 'Contact' },
+    h1: 'Abiye Enzo writes software, from the boot sector up to the screen.',
+    lead: 'An operating system, a language, a network scanner, a Windows app, a game: each plate of this block is a layer where I have shipped something.',
+    ctaOs: 'Boot my OS in the browser', ctaMail: 'Email me', layersNav: 'Layers',
+    details: 'Read the details', source: 'Source code',
+    more: 'Other public projects', clients: 'Websites and services for real businesses',
+    clientsLead: 'I am co-founder and technical director of TechBros.Space, a digital agency in Douala, and founder of Æ Corporation. The code of these projects is private.',
+    security: 'Security, from both attack and defence',
+    securityLead: 'I train on Hack The Box and publish my methods step by step. Everything happens in a lab or with written authorisation.',
+    writeups: 'Write-ups and research', certs: 'Certificates', verify: 'Verify',
+    faqTitle: 'Frequently asked questions',
+    faq: [
+      ['Who is Abiye Enzo?', 'Abiye Enzo (Enzo Emmanuel Abiye Gebresilassie, @abiyeenzo) is a software and security developer. He is co-founder and technical director of TechBros.Space, a digital agency in Douala, Cameroon, and founder of Æ Corporation.'],
+      ['What has he built?', 'LilOS, an x86 operating system; Easy Language, a programming language in French; Sentinel Net, a network scanner in Go; TOTP Companion, a Microsoft Store app; and Take The Flag If You Can, a Roblox game.'],
+      ['What services does he offer?', 'Websites and online shops, custom applications with Mobile Money payment, and security audits carried out with written authorisation.'],
+      ['Which languages does he work with?', 'Mainly Python, C, Go, JavaScript, TypeScript and PHP, and occasionally C#, Lua and x86 assembly.'],
+      ['Does he work remotely?', 'Yes, in French or English. First contact is by email at abiyeenzo@gmail.com.'],
+    ],
+    contact: 'A website, an application, a system to test?',
+    contactLead: 'Describe your project in a few lines: what you want to achieve, for whom, and by when.',
+    subject: 'Project', legalTitle: 'Legal notice and privacy',
+    legalDesc: 'Publisher, host, personal data and intellectual property for the website of Abiye Enzo.',
+    back: 'All projects', next: 'Next layer', what: 'What it does', facts: { lang: 'Language', os: 'Systems', version: 'Version', date: 'Released', license: 'Licence' },
+    nf: 'This page does not exist.', nfText: 'The address may have changed with the new version of the site.', nfCta: 'Back to the home page', sourceSite: 'Code of this site',
+    legalBody: [
+      ['Publisher', `This site is published by Abiye Enzo (Enzo Emmanuel Abiye Gebresilassie) in a personal capacity. Contact: ${EMAIL}.`],
+      ['Host', 'GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, United States. Website: github.com.'],
+      ['Personal data', 'The site sets no cookies, uses no analytics and contains no form. Fonts and scripts are served from this site, with no call to a third party.'],
+      ['Host logs', "GitHub records visitors' IP addresses to secure its service, under its own privacy statement."],
+      ['If you write', 'Your address and message are only used to reply to you. You can ask to see, correct or delete them at the same address.'],
+      ['Intellectual property', 'The code of this site is released under the MIT licence. The texts, the name, the Æ Corporation logo and the images remain the property of Abiye Enzo. Trademarks mentioned belong to their owners.'],
+      ['Security', `To report a flaw on this site, write to ${EMAIL}. The tools and proofs of concept shown must only be used on systems you are authorised to test.`],
+    ],
+    updated: 'Last updated: 23 December 2026.',
+  },
+};
