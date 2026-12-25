@@ -13,7 +13,7 @@ const SEO = {
   lilos: { fr: "système d'exploitation écrit de zéro", en: 'an operating system written from scratch' },
 };
 
-const OUT = 'dist', UPDATED_AT = '2026-12-23T21:38:34+01:00', UPDATED = UPDATED_AT.slice(0, 10);
+const OUT = 'dist', UPDATED_AT = '2026-12-25T04:57:53+01:00', UPDATED = UPDATED_AT.slice(0, 10);
 const esc = (s) => String(s).replace(/ (?=[:;?!»])/g, '\u00a0').replace(/« /g, '«\u00a0').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const put = async (path, body) => { await mkdir(dirname(`${OUT}/${path}`), { recursive: true }); await writeFile(`${OUT}/${path}`, body); };
 const d = [OUTLINE, HOLE].map((o) => 'M' + o.map(([x, y]) => `${x} ${+(7 - y).toFixed(3)}`).join('L') + 'Z').join('');
