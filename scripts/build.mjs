@@ -176,7 +176,7 @@ await put('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>
 ${pages.map(({ l, path, alt }) => `<url><loc>${SITE + path}</loc><lastmod>${UPDATED}</lastmod><xhtml:link rel="alternate" hreflang="${l}" href="${SITE + path}"/><xhtml:link rel="alternate" hreflang="${l === 'fr' ? 'en' : 'fr'}" href="${SITE + alt}"/></url>`).join('\n')}
 </urlset>
 `);
-await put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+await put('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/easy-language/sitemap.xml\n`);
 await put('.well-known/security.txt', `Contact: mailto:${EMAIL}\nExpires: 2027-12-23T00:00:00.000Z\nPreferred-Languages: fr, en\nCanonical: ${SITE}/.well-known/security.txt\n`);
 await put('.nojekyll', '');
 await put('site.webmanifest', JSON.stringify({ name: 'Abiye Enzo', short_name: 'Abiye Enzo', description: nf.desc, lang: 'fr', start_url: '/', display: 'browser', background_color: '#dce6eb', theme_color: '#dce6eb', icons: [192, 512].map((s) => ({ src: `/assets/images/icon-${s}.png`, sizes: `${s}x${s}`, type: 'image/png' })) }, null, 2));

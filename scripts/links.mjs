@@ -2,7 +2,7 @@
 import { readFileSync } from 'node:fs';
 
 const text = readFileSync('dist/llms-full.txt', 'utf8') + readFileSync('dist/index.html', 'utf8');
-const urls = [...new Set(text.match(/https:\/\/[^\s"<)\\]+/g))].filter((u) => !/schema\.org|abiyeenzo\.github\.io\/(?!lilos)/.test(u));
+const urls = [...new Set(text.match(/https:\/\/[^\s"<)\\]+/g))].filter((u) => !/schema\.org|abiyeenzo\.github\.io\/(?!lilos|easy-language)/.test(u));
 const bad = [];
 const test = async (u, retry = true) => {
   try {

@@ -27,7 +27,7 @@ for (const f of html) {
   if (new Set(ids).size !== ids.length) fail(f, 'id en double');
   for (const [, raw] of s.matchAll(/(?:href|src|srcset)="(.*?)"/g)) {
     const u = raw.startsWith(site) ? raw.slice(site.length) || '/' : raw;
-    if (/^(https?:|mailto:)/.test(u) || u.startsWith('/lilos/')) continue;
+    if (/^(https?:|mailto:)/.test(u) || /^\/(lilos|easy-language)\//.test(u)) continue;
     const [path, hash] = u.split('#');
     const target = path ? path.slice(1) + (path.endsWith('/') ? 'index.html' : '') : f;
     if (!existsSync(`dist/${target}`)) fail(f, `lien cassé ${u}`);
