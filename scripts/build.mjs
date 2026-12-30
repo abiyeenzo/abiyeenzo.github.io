@@ -154,7 +154,7 @@ ${LAYERS.map(step).join('\n')}
       top: ` style="color:${PLATE[i][1]}"`,
       graph: [{ ...project(p, l), mainEntityOfPage: SITE + path }, person(l), { '@type': 'BreadcrumbList', itemListElement: [[t.nav.work, t.projects], [c.name, path]].map(([name, u], k) => ({ '@type': 'ListItem', position: k + 1, name, item: SITE + u })) }],
       body: `<article><div class="page plate" style="--plate:${PLATE[i][0]};--plate-ink:${PLATE[i][1]}"><p class="crumb"><a href="${t.projects}">${t.back}</a></p><h1>${esc(c.name)}</h1><p class="line">${esc(c.line)}</p><p>${esc(c.text)}</p>
-<div class="acts"><a class="btn" href="${p.url}">${esc(c.action)}</a>${p.repo ? `<a href="${p.repo}">${t.source}</a>` : ''}${p.store ? `<a href="${p.store}">${t.store}</a>` : ''}</div>
+<div class="acts"><a class="btn" href="${p.url}">${esc(c.action)}</a>${p.repo ? `<a href="${p.repo}">${t.source}</a>` : ''}${p.windows ? `<a href="${p.windows}">Microsoft Store</a>` : ''}${p.store ? `<a href="${p.store}">${t.store}</a>` : ''}</div>
 <dl class="facts">${facts.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl></div>
 <div class="sec"><h2>${t.what}</h2><dl class="points">${c.points.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${p.code ? `<div class="code"><h3>${c.codeTitle}</h3><pre tabindex="0"><code>${esc(p.code).replace(/55 aa$/, '<mark>55 aa</mark>')}</code></pre></div>` : ''}</div></article>

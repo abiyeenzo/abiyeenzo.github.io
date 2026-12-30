@@ -106,7 +106,7 @@ export const LAYERS = [
   },
   {
     slug: 'easy-language', type: 'SoftwareSourceCode', lang: 'C', repo: gh('easy-language'),
-    url: SITE + '/easy-language/', store: 'https://marketplace.visualstudio.com/items?itemName=abiye-enzo.easy-language-elg', version: '1.2.7', date: '2026-12-30', license: 'MIT',
+    url: SITE + '/easy-language/', windows: 'https://apps.microsoft.com/detail/9PKF92TKK0R7', store: 'https://marketplace.visualstudio.com/items?itemName=abiye-enzo.easy-language-elg', version: '1.2.7', date: '2026-12-30', license: 'MIT',
     fr: {
       layer: 'Le langage', name: 'Easy Language',
       line: 'Un langage de programmation en français, avec son éditeur et son débogueur.',
