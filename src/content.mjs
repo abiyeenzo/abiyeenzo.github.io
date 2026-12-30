@@ -111,7 +111,7 @@ export const LAYERS = [
       layer: 'Le langage', name: 'Easy Language',
       line: 'Un langage de programmation en français, avec son éditeur et son débogueur.',
       text: "L'interpréteur est écrit en C pur, sans dépendance, et s'essaie aussi directement dans le navigateur. Pas d'accolades ni de points-virgules : on écrit « si », « alors », « affiche ».",
-      action: 'Découvrir Easy Language 1.2.5',
+      action: 'Découvrir Easy Language 1.2.6',
       points: [
         ['Interpréteur', 'C pur, aucune bibliothèque externe. Devant Python 3.14 sur les 55 petits programmes de mesure.'],
         ['Bibliothèque', 'Classes, dessin, jeux et son, JSON, petite base de données, pages web, et création de programmes autonomes.'],
@@ -126,7 +126,7 @@ export const LAYERS = [
       layer: 'The language', name: 'Easy Language',
       line: 'A programming language in French, with its own editor and debugger.',
       text: 'The interpreter is written in pure C with no dependency, and also runs directly in the browser. No braces or semicolons: you write "si" for if, "alors" for then, "affiche" for print.',
-      action: 'Discover Easy Language 1.2.5',
+      action: 'Discover Easy Language 1.2.6',
       points: [
         ['Interpreter', 'Pure C, no external library. Ahead of Python 3.14 on all 55 small benchmark programs.'],
         ['Library', 'Classes, drawing, games and sound, JSON, a small database, web pages, and standalone program builds.'],
