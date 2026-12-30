@@ -147,40 +147,40 @@ pour i de 0 jusqua 10 alors:
   },
   {
     slug: 'lilos', type: 'SoftwareSourceCode', lang: 'C', repo: gh('lilos'), url: SITE + '/lilos/',
-    version: '0.3.0', date: '2026-11-22', license: 'MIT',
+    version: '0.5.0', date: '2026-12-30', license: 'MIT',
     fr: {
       layer: 'Le noyau', name: 'LilOS',
       line: "Un système d'exploitation écrit de zéro, qui démarre dans votre navigateur.",
-      text: "Secteur de démarrage, noyau en C, processus isolés, comptes utilisateurs, pile réseau et shell en français. Ses 512 premiers octets se terminent par 55 AA, la signature que tout PC cherche au démarrage. C'est le fond de la pile.",
+      text: "Secteur de démarrage, noyau en C, processus isolés, comptes et fichiers conservés sur disque, client HTTPS et shell en français. Ses 512 premiers octets se terminent par 55 AA, la signature que tout PC cherche au démarrage. C'est le fond de la pile.",
       action: 'Démarrer LilOS',
       points: [
         ['Démarrage', 'Secteur de démarrage BIOS en NASM, chargement du noyau et passage en mode protégé.'],
-        ['Mémoire', 'Pagination PAE, code en lecture seule, données non exécutables, SMEP et page de garde de pile.'],
-        ['Processus', "Chaque programme tourne en mode utilisateur dans son propre espace. S'il touche au noyau, il est arrêté et le système continue."],
-        ['Comptes', 'Utilisateurs et administrateur, mots de passe salés, droits sur les fichiers.'],
-        ['Réseau', 'Pilote RTL8139, ARP, IPv4, ping, UDP et DNS. TCP n’est pas encore pris en charge.'],
-        ['Tests', "51 attaques lancées depuis le mode utilisateur et des paquets hostiles envoyés à la machine, à chaque modification du code."],
+        ['Mémoire', 'Pagination PAE, code en lecture seule, données non exécutables, SMEP, canaris de pile et page de garde.'],
+        ['Processus', "Plusieurs programmes à la fois, chacun dans son propre espace et à une adresse tirée au hasard. Si l'un d'eux touche au noyau, il est arrêté et le système continue."],
+        ['Fichiers', 'Dossiers, droits par utilisateur et éditeur de texte. Comptes et fichiers survivent au redémarrage, même après une coupure de courant pendant l’écriture.'],
+        ['Réseau', 'Pilote RTL8139, IPv4, UDP, DNS, TCP, HTTP et client TLS 1.3 avec vérification des certificats. Le noyau se met à jour depuis une version signée.'],
+        ['Tests', "50 attaques lancées depuis le mode utilisateur et des paquets hostiles envoyés à la machine, à chaque modification du code."],
       ],
-      codeTitle: 'Le début et la fin du secteur de démarrage, version 0.3.0',
+      codeTitle: 'Le début et la fin du secteur de démarrage, version 0.5.0',
     },
     en: {
       layer: 'The kernel', name: 'LilOS',
       line: 'An operating system written from scratch that boots in your browser.',
-      text: 'Boot sector, C kernel, isolated processes, user accounts, network stack and a shell in French. Its first 512 bytes end with 55 AA, the signature every PC looks for at startup. This is the bottom of the stack.',
+      text: 'Boot sector, C kernel, isolated processes, accounts and files kept on disk, an HTTPS client and a shell in French. Its first 512 bytes end with 55 AA, the signature every PC looks for at startup. This is the bottom of the stack.',
       action: 'Boot LilOS',
       points: [
         ['Boot', 'BIOS boot sector in NASM, kernel loading and switch to protected mode.'],
-        ['Memory', 'PAE paging, read-only code, non-executable data, SMEP and a stack guard page.'],
-        ['Processes', 'Every program runs in user mode in its own address space. If it touches the kernel, it is stopped and the system carries on.'],
-        ['Accounts', 'Users and administrator, salted passwords, file permissions.'],
-        ['Network', 'RTL8139 driver, ARP, IPv4, ping, UDP and DNS. TCP is not supported yet.'],
-        ['Tests', '51 attacks launched from user mode and hostile packets sent to the machine, on every code change.'],
+        ['Memory', 'PAE paging, read-only code, non-executable data, SMEP, stack canaries and a guard page.'],
+        ['Processes', 'Several programs at once, each in its own address space at a random address. If one touches the kernel, it is stopped and the system carries on.'],
+        ['Files', 'Folders, per-user permissions and a text editor. Accounts and files survive a reboot, even after a power cut during a write.'],
+        ['Network', 'RTL8139 driver, IPv4, UDP, DNS, TCP, HTTP and a TLS 1.3 client that checks certificates. The kernel updates itself from a signed release.'],
+        ['Tests', '50 attacks launched from user mode and hostile packets sent to the machine, on every code change.'],
       ],
-      codeTitle: 'Start and end of the boot sector, version 0.3.0',
+      codeTitle: 'Start and end of the boot sector, version 0.5.0',
     },
-    code: `00000000  fa 31 c0 8e d8 8e c0 8e  d0 bc 00 7c fb 88 16 dd
-00000010  7c b8 03 00 cd 10 be e0  7c e8 89 00 b4 41 bb aa
-00000020  55 8a 16 dd 7c cd 13 0f  82 89 00 81 fb 55 aa 0f
+    code: `00000000  fa 31 c0 8e d8 8e c0 8e  d0 bc 00 7c fb 88 16 37
+00000010  7d b8 03 00 cd 10 be 3a  7d e8 cd 00 b4 41 bb aa
+00000020  55 8a 16 37 7d cd 13 0f  82 d7 00 81 fb 55 aa 0f
 ...
 000001f0  00 00 00 00 00 00 00 00  00 00 00 00 00 00 55 aa`,
   },
