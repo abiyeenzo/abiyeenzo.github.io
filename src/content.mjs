@@ -106,15 +106,15 @@ export const LAYERS = [
   },
   {
     slug: 'easy-language', type: 'SoftwareSourceCode', lang: 'C', repo: gh('easy-language'),
-    url: SITE + '/easy-language/', version: '1.2.1', date: '2026-12-30', license: 'MIT',
+    url: SITE + '/easy-language/', version: '1.2.2', date: '2026-12-30', license: 'MIT',
     fr: {
       layer: 'Le langage', name: 'Easy Language',
       line: 'Un langage de programmation en français, avec son éditeur et son débogueur.',
       text: "L'interpréteur est écrit en C pur, sans dépendance, et s'essaie aussi directement dans le navigateur. Pas d'accolades ni de points-virgules : on écrit « si », « alors », « affiche ».",
-      action: 'Découvrir Easy Language 1.2.1',
+      action: 'Découvrir Easy Language 1.2.2',
       points: [
         ['Interpréteur', 'C pur, aucune bibliothèque externe. Devant Python 3.14 sur les 55 petits programmes de mesure.'],
-        ['Bibliothèque', 'Classes, dessin et jeux, JSON, petite base de données, pages web, et création de programmes autonomes.'],
+        ['Bibliothèque', 'Classes, dessin, jeux et son, JSON, petite base de données, pages web, et création de programmes autonomes.'],
         ['Éditeur Windows', 'Écrit en Win32 : coloration syntaxique, onglets, recherche, lancement et débogage au clavier.'],
         ['Débogueur', "Points d'arrêt, avance pas à pas et lecture des variables en ligne de commande."],
         ['Tests', '351 tests automatiques et 18 exemples du guide vérifiés, avec un essai complet sous Windows à chaque version.'],
@@ -125,10 +125,10 @@ export const LAYERS = [
       layer: 'The language', name: 'Easy Language',
       line: 'A programming language in French, with its own editor and debugger.',
       text: 'The interpreter is written in pure C with no dependency, and also runs directly in the browser. No braces or semicolons: you write "si" for if, "alors" for then, "affiche" for print.',
-      action: 'Discover Easy Language 1.2.1',
+      action: 'Discover Easy Language 1.2.2',
       points: [
         ['Interpreter', 'Pure C, no external library. Ahead of Python 3.14 on all 55 small benchmark programs.'],
-        ['Library', 'Classes, drawing and games, JSON, a small database, web pages, and standalone program builds.'],
+        ['Library', 'Classes, drawing, games and sound, JSON, a small database, web pages, and standalone program builds.'],
         ['Windows editor', 'Written in Win32: syntax colouring, tabs, search, run and debug from the keyboard.'],
         ['Debugger', 'Breakpoints, step by step execution and variable inspection on the command line.'],
         ['Tests', '351 automated tests and 18 guide examples checked, with a full run on Windows for every release.'],
